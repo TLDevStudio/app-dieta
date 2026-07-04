@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <title>90 Dias — Dieta &amp; Treino</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="90 Dias" />
+    <meta name="theme-color" content="#14171a" />
+    <link rel="apple-touch-icon" href="./img/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="./img/icon-192.png" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+    <div id="app">
+
+        <header class="topbar">
+            <h1 class="title">90 <span>DIAS</span></h1>
+            <div class="day-counter" id="dayCounter">dia — de 90</div>
+        </header>
+
+        <section class="view active" id="view-hoje">
+
+            <div class="card">
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="num" id="hojeWaterNum">0<span style="font-size:0.8rem">L</span></div>
+                        <div class="lbl">Água</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num" id="hojeMealsNum">0/7</div>
+                        <div class="lbl">Refeições</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num" id="hojeStreakNum">0</div>
+                        <div class="lbl">Sequência</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>Treino de hoje — <span class="accent" id="hojeWorkoutName">—</span></span>
+                </div>
+                <button class="btn btn-block" id="btnWorkoutToggle">Marcar treino como concluído</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Cardápio de hoje</span></div>
+                <div id="hojeMealsList"></div>
+            </div>
+
+        </section>
+
+        <section class="view" id="view-treino">
+
+            <div class="card">
+                <div class="card-title"><span>Divisão semanal</span></div>
+                <div class="schedule" id="scheduleList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Finalização de abdômen</span><span class="accent">todo treino</span></div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Prancha</div>
+                        <div class="meal-desc">3 séries × 40–60 segundos</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Elevação de pernas</div>
+                        <div class="meal-desc">3 séries × 15 repetições</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Abdominal na máquina ou polia</div>
+                        <div class="meal-desc">3 séries × 15 repetições</div>
+                    </div>
+                </div>
+                <p class="note" style="margin-top:8px">Esses exercícios fortalecem a musculatura, mas a redução da
+                    gordura abdominal depende principalmente do déficit calórico e da constância.</p>
+            </div>
+
+        </section>
+
+        <section class="view" id="view-dieta">
+
+            <div class="card">
+                <div class="card-title"><span>Segunda a sexta</span></div>
+                <div id="dietaPlanList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Fim de semana</span></div>
+                <p class="note">Pode repetir a dieta normalmente. Se quiser, faça <b>apenas uma refeição livre</b>
+                    (hambúrguer ou pizza), sem exagerar, e volte à rotina em seguida. Não transforme o domingo em "dia
+                    do lixo".</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Alimentos baratos e nutritivos</span></div>
+                <div class="pill-list">
+                    <span class="pill good">Ovos</span>
+                    <span class="pill good">Frango</span>
+                    <span class="pill good">Arroz</span>
+                    <span class="pill good">Feijão</span>
+                    <span class="pill good">Banana</span>
+                    <span class="pill good">Aveia</span>
+                    <span class="pill good">Batata-doce</span>
+                    <span class="pill good">Alface</span>
+                    <span class="pill good">Tomate</span>
+                    <span class="pill good">Cenoura</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Evitar durante os 90 dias</span></div>
+                <div class="pill-list">
+                    <span class="pill bad">Refrigerante</span>
+                    <span class="pill bad">Biscoito recheado</span>
+                    <span class="pill bad">Salgadinho</span>
+                    <span class="pill bad">Doces frequentes</span>
+                    <span class="pill bad">Fast food na semana</span>
+                    <span class="pill bad">Álcool em excesso</span>
+                </div>
+                <p class="note" style="margin-top:10px">Não precisa cortar tudo para sempre — reduzir bastante já ajuda
+                    muito.</p>
+            </div>
+
+        </section>
+
+        <section class="view" id="view-agua">
+
+            <div class="card water-hero">
+                <div class="water-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"></circle>
+                        <circle class="fill" id="waterRingFill" cx="60" cy="60" r="52" fill="none" stroke-width="10">
+                        </circle>
+                    </svg>
+                    <div class="value">
+                        <div class="ml" id="waterMlValue">0 ml</div>
+                        <div class="goal" id="waterGoalValue">meta 3500 ml</div>
+                    </div>
+                </div>
+                <div class="btn-row" style="width:100%;margin-top:6px">
+                    <button class="btn btn-steel" data-add-water="250">+250 ml</button>
+                    <button class="btn btn-steel" data-add-water="500">+500 ml</button>
+                    <button class="btn btn-steel" data-add-water="1000">+1 L</button>
+                </div>
+                <button class="btn btn-outline btn-block" style="margin-top:10px" id="btnResetWater">Zerar hoje</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Como bater a meta</span></div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Ao acordar</div>
+                        <div class="meal-desc">500 ml</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Até o almoço</div>
+                        <div class="meal-desc">500 ml</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Durante a tarde</div>
+                        <div class="meal-desc">500 ml</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Durante e após o treino</div>
+                        <div class="meal-desc">1 litro</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="info">
+                        <div class="meal-name">Resto da noite</div>
+                        <div class="meal-desc">o restante até a meta</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="view" id="view-progresso">
+
+            <div class="card">
+                <div class="card-title"><span>Desafio de 90 dias</span></div>
+                <div class="grid90" id="grid90"></div>
+                <div class="legend">
+                    <span><i style="background:var(--brass)"></i>dia cumprido</span>
+                    <span><i style="background:var(--olive);opacity:.55"></i>parcial</span>
+                    <span><i style="border:1px solid var(--rust)"></i>não registrado</span>
+                    <span><i style="background:var(--surface-alt);border:1px solid var(--border)"></i>futuro</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Registrar peso e cintura</span><span class="accent"
+                        id="nextPhotoHint"></span></div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="inputWeight">Peso (kg)</label>
+                        <input type="number" inputmode="decimal" step="0.1" id="inputWeight" placeholder="ex: 88.4" />
+                    </div>
+                    <div class="field">
+                        <label for="inputWaist">Cintura (cm)</label>
+                        <input type="number" inputmode="decimal" step="0.1" id="inputWaist" placeholder="ex: 84" />
+                    </div>
+                </div>
+                <button class="btn btn-brass btn-block" style="margin-top:12px" id="btnSaveMeasure">Salvar registro de
+                    hoje</button>
+                <p class="note" style="margin-top:8px">Meça a cintura na altura do umbigo, uma vez por semana, sempre na
+                    mesma hora. Fotos de frente/lado/costas: no dia 1 e depois a cada 15 dias, mesma luz e horário.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Evolução do peso</span></div>
+                <div class="chart-wrap"><svg id="chartWeight" viewBox="0 0 320 120" preserveAspectRatio="none"></svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Evolução da cintura</span></div>
+                <div class="chart-wrap"><svg id="chartWaist" viewBox="0 0 320 120" preserveAspectRatio="none"></svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Histórico</span></div>
+                <div class="log-list" id="measureLog"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>Ajustes</span></div>
+                <div class="field">
+                    <label for="inputStartDate">Início do desafio</label>
+                    <input type="date" id="inputStartDate" />
+                </div>
+                <div class="field" style="margin-top:10px">
+                    <label for="inputWaterGoal">Meta diária de água (ml)</label>
+                    <input type="number" inputmode="numeric" step="100" id="inputWaterGoal" />
+                </div>
+                <button class="btn btn-outline btn-block" style="margin-top:14px" id="btnResetAll">Apagar todos os
+                    dados</button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <nav class="tabbar">
+        <div class="tabbar-inner">
+            <button class="tab-btn active" data-tab="hoje">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3v3M5 5l2 2M19 5l-2 2M3 12h3M18 12h3M6 19a6 6 0 0112 0" stroke-linecap="round" />
+                </svg>
+                Hoje
+            </button>
+            <button class="tab-btn" data-tab="treino">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 8v8M2 10v4M20 8v8M22 10v4M7 12h10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Treino
+            </button>
+            <button class="tab-btn" data-tab="dieta">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3v7a3 3 0 006 0V3M9 10v11M18 3c-2 2-2 5-2 7a2 2 0 004 0c0-2 0-5-2-7zM18 13v8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Dieta
+            </button>
+            <button class="tab-btn" data-tab="agua">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2s7 8 7 13a7 7 0 01-14 0c0-5 7-13 7-13z" stroke-linejoin="round" />
+                </svg>
+                Água
+            </button>
+            <button class="tab-btn" data-tab="progresso">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 19V10M10 19V5M16 19v-7M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Progresso
+            </button>
+        </div>
+    </nav>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3 id="modalDateTitle">Dia</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
