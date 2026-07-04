@@ -4,17 +4,6 @@ App simples (HTML/CSS/JS puro, sem build, sem servidor) para acompanhar a dieta,
 o treino e a água dos seus 90 dias. Os dados ficam salvos **só no seu celular**
 (localStorage do navegador) — nada é enviado para nenhum servidor.
 
-## Como colocar no GitHub Pages
-
-1. Crie um repositório novo no GitHub (ex: `dieta-90-dias`).
-2. Suba **todos** os arquivos desta pasta para a raiz do repositório
-   (`index.html`, `style.css`, `app.js`, `manifest.json`, `sw.js`, os `.png`).
-   - Pode ser pelo site do GitHub: "Add file" → "Upload files" → arraste tudo → "Commit changes".
-3. Vá em **Settings → Pages** do repositório.
-4. Em "Source", escolha a branch `main` (ou `master`) e a pasta `/ (root)`. Salve.
-5. Espere ~1 minuto. O GitHub vai te dar um link parecido com:
-   `https://SEU-USUARIO.github.io/dieta-90-dias/`
-
 ## Como instalar no iPhone (iPhone XS, Safari)
 
 **Importante:** isso só funciona pelo navegador **Safari** (não funciona pelo Chrome no iPhone).
